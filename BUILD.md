@@ -109,12 +109,30 @@ dist/
 ```
 
 The ZIP contains a `BarcodeLabelPrinter/` folder with the executable, runtime,
-README files, demo workbook, license and notices. No installer is used. Build
-artifacts, test artifacts and `node_modules` are ignored by Git.
+three README files with their language-button and screenshot assets, demo
+workbook, license and notices. No installer is used. Build artifacts, test
+artifacts and `node_modules` are ignored by Git.
 
 `packaging/make_icon.py` regenerates the icon with Pillow;
 `packaging/version.txt` supplies Windows file version metadata. The build is
 unsigned; the project does not include a code-signing certificate.
+
+## GitHub Pages
+
+GitHub Pages publishes the repository's `docs/` directory. Its root `index.html`
+is the standalone project homepage with instant Chinese / English / German
+switching (`docs/site.css`, `docs/site.js`). The browser app is published under
+`docs/app/` and is reached at `https://liuyonghui700425.github.io/BarcodeLabelPrinter/app/`.
+
+After changing the root application, refresh the published copy before pushing:
+
+```powershell
+python packaging/sync_pages_app.py
+```
+
+The script copies `index.html` and `src/` into `docs/app/`. `docs/.nojekyll`
+keeps the publishing root static. The desktop launcher and Windows package
+continue to use the root `index.html` and `src/` directly.
 
 ## Windows launcher notes
 

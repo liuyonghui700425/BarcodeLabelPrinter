@@ -47,6 +47,13 @@ in the author's hardware management system.
   Deutsch** buttons linking to three matching README files. The Windows ZIP
   includes the German README too; packaging metadata describes the portable,
   no-installation build.
+- GitHub Pages now has a standalone project homepage at the site root with
+  instant 简体中文 / English / Deutsch switching, browser-language detection,
+  remembered choice, localized screenshots, feature and green-software sections,
+  download links and direct launch into the app at `/app/`.
+- Project licensed under the MIT License, © 2026 Liu Yonghui. In-app About,
+  READMEs, release notes and packaged notices now reflect the MIT grant;
+  third-party licences remain unchanged.
 - Self-contained print document delivered to the browser's print dialog through
   a hidden iframe; page sizes are emitted as CSS `@page` rules.
 - Local autosave draft, restored on the next visit, with a clear-list action.

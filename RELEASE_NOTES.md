@@ -26,6 +26,7 @@ Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, an
 - Preview header paper selector (4×6, 4×8, A4 portrait/landscape) reopens the preview on the new stock immediately; vertical thumbs are centred on their rails and the teal fill follows each drag.
 - Red row delete icons and a clear WYSIWYG guide below the print list on the right: after Preview & print, adjust left/right and up/down position, width, height and text size; the preview is what prints.
 - In-app About dialog with © 2026 Liu Yonghui copyright, green portable-use notes, licence, third-party and printing-disclaimer information. README pages offer 简体中文 / English / Deutsch buttons and German documentation is included.
+- GitHub Pages project homepage is fully trilingual: 简体中文 / English / Deutsch switch the complete page instantly, remember the choice and open the online app in that language. The browser application lives at `/app/`.
 - Portable Windows launcher with a dedicated browser profile, localhost-only static server and automatic exit when the last window closes.
 
 ## Quick start / 快速开始
@@ -44,7 +45,7 @@ Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, an
 - Tested on Windows 11 x64 with Microsoft Edge 159 (headless real-browser E2E, including the actual print HTML rendered to PDF). 46 Node unit tests and 8 independent zxing-cpp decodes pass.
 - The launcher disables only Edge's optional `RendererAppContainer` layer for compatibility with PyInstaller; Chromium's normal renderer sandbox stays enabled. It never uses `--no-sandbox`.
 - Public source, issues and documentation: https://github.com/liuyonghui700425/BarcodeLabelPrinter
-- Browser version: https://liuyonghui700425.github.io/BarcodeLabelPrinter/
-- Free for personal and internal business use under the included software use terms. Third-party notices are included.
+- Browser version: https://liuyonghui700425.github.io/BarcodeLabelPrinter/app/
+- Open source under the MIT License, © 2026 Liu Yonghui. Third-party notices are included.
 
 完整中文说明、打印注意事项和限制见压缩包内的 `README.zh-CN.md`，或访问仓库主页。

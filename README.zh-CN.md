@@ -8,7 +8,7 @@
 
 **绿色免安装、独立离线的 Code 128 标签打印工具，为仓库现场打造。**
 
-[Windows 下载](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [在线体验](https://liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=zh) · v1.0.0
+[Windows 下载](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [在线体验](https://liuyonghui700425.github.io/BarcodeLabelPrinter/app/?lang=zh) · v1.0.0
 
 ![条码标签打印主界面](docs/screenshots/app-zh.png)
 
@@ -31,7 +31,7 @@ Get-Content .\SHA256SUMS.txt
 
 此构建未做数字签名，Windows SmartScreen 可能提示“未知发布者”。请只从本仓库的 Releases 页面下载并核对 SHA-256。
 
-同一个网页应用也已发布在 [liuyonghui700425.github.io/BarcodeLabelPrinter](https://liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=zh)，可以在浏览器中直接试用；即使在线打开，条码和 Excel 内容也只在本机浏览器里处理，不会上传。
+同一个网页应用也已发布在 [liuyonghui700425.github.io/BarcodeLabelPrinter/app/](https://liuyonghui700425.github.io/BarcodeLabelPrinter/app/?lang=zh)，可以在浏览器中直接试用；即使在线打开，条码和 Excel 内容也只在本机浏览器里处理，不会上传。
 
 ## 功能
 
@@ -118,4 +118,4 @@ build.ps1                   PyInstaller 构建脚本
 
 ## 许可
 
-Barcode Label Printer 1.0.0 按 [软件使用条款](LICENSE.md) 供个人及企业内部业务免费使用。版权归 © 2026 Liu Yonghui 所有。源代码仓库已公开，可供查看和构建未修改的版本，但这并不构成开源许可。第三方组件适用各自许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。程序底部“关于本软件”中也提供同样的版权和绿色免安装说明。
+Barcode Label Printer 1.0.0 以 [MIT License](LICENSE.md) 开源发布，版权归 © 2026 Liu Yonghui 所有。你可以免费使用、复制、修改、合并、发布、分发、再许可或出售本软件的副本，包括用于商业项目；但必须保留版权声明和许可声明。软件按“现状”提供，不附带任何担保。第三方组件适用各自许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。程序底部“关于本软件”中也提供版权、MIT 许可和绿色免安装说明。

@@ -973,7 +973,7 @@ function openAboutDialog() {
     `<div class="about-brand-row"><span class="about-brand-icon">${renderIcon("barcode", 28)}</span>` +
     `<div><strong>Barcode Label Printer</strong><span>${escapeHtml(t("about.tagline"))}</span></div>` +
     `<em>v${escapeHtml(APP_VERSION)}</em></div>` +
-    `<p class="about-copyright">© 2026 Liu Yonghui. ${escapeHtml(t("about.rights"))}</p>` +
+    `<p class="about-copyright">© 2026 Liu Yonghui · MIT License</p>` +
     section("about.portableTitle", "about.portableBody") +
     section("about.licenseTitle", "about.licenseBody") +
     section("about.thirdPartyTitle", "about.thirdPartyBody") +

@@ -173,11 +173,13 @@ try {
   await page.locator("#about-dialog").waitFor({ state: "visible" });
   assert.equal((await page.locator("#about-title").textContent()).trim(), "About this software");
   const aboutText = await page.locator("#about-dialog").innerText();
-  assert.match(aboutText, /© 2026 Liu Yonghui\. All rights reserved\./);
+  assert.match(aboutText, /© 2026 Liu Yonghui · MIT License/);
   assert.match(aboutText, /Portable · no installation/);
   assert.match(aboutText, /No installer, administrator rights, Python, Node\.js or database is required/);
   assert.match(aboutText, /THIRD_PARTY_NOTICES\.md/);
-  assert.match(aboutText, /Publicly available source code is not an open-source licence/);
+  assert.match(aboutText, /MIT open-source licence/);
+  assert.match(aboutText, /including commercially/);
+  assert.match(aboutText, /full text is in LICENSE\.md/);
   assert.equal(
     await page.locator("#about-dialog .about-source a").getAttribute("href"),
     "https://github.com/liuyonghui700425/BarcodeLabelPrinter",
@@ -188,7 +190,7 @@ try {
   }
   await page.locator("#about-dialog [data-about-close]").click();
   await page.waitForFunction(() => !document.querySelector("#about-dialog").open);
-  log("About dialog shows Liu Yonghui copyright, green portable use, licence and source link");
+  log("About dialog shows Liu Yonghui copyright, green portable use, MIT licence and source link");
 
   console.log("Direct input, validation and row editing");
   await page.locator("#direct-values").fill("HW-1001-001\nHW-1002-010\nHW-1003-004");
@@ -627,8 +629,9 @@ try {
   await page.locator("#open-about").click();
   await page.locator("#about-dialog").waitFor({ state: "visible" });
   assert.equal((await page.locator("#about-title").textContent()).trim(), "关于本软件");
-  assert.match(await page.locator("#about-dialog").innerText(), /© 2026 Liu Yonghui\. 保留所有权利。/);
+  assert.match(await page.locator("#about-dialog").innerText(), /© 2026 Liu Yonghui · MIT License/);
   assert.match(await page.locator("#about-dialog").innerText(), /绿色便携 · 无需安装/);
+  assert.match(await page.locator("#about-dialog").innerText(), /MIT 开源许可/);
   await page.locator("#about-dialog [data-about-close]").click();
   await page.waitForFunction(() => !document.querySelector("#about-dialog").open);
   assert.match(await page.locator("#list-count").textContent(), /15 条记录 · 18 个标签/);

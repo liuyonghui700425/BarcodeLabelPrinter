@@ -44,6 +44,13 @@ def main() -> int:
     licenses = ROOT / "licenses"
     if licenses.is_dir():
         shutil.copytree(licenses, staging / "licenses")
+    docs_source = ROOT / "docs"
+    docs_target = staging / "docs"
+    docs_target.mkdir(exist_ok=True)
+    for folder in ("screenshots", "lang"):
+        shutil.copytree(docs_source / folder, docs_target / folder)
+    for name in ("sample-a4.pdf", "icon.png"):
+        shutil.copy2(docs_source / name, docs_target / name)
     shutil.copy2(ROOT / "BarcodeLabelPrinter-demo.xlsx", staging / "BarcodeLabelPrinter-demo.xlsx")
     (staging / "VERSION.txt").write_text(
         f"Barcode Label Printer {version}\nWindows x64 green portable build - no installation required\n",

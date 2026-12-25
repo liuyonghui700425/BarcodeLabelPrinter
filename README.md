@@ -8,7 +8,7 @@
 
 **Green, no-install, offline Code 128 label printing for the warehouse floor.**
 
-[Windows download](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [Try in the browser](https://liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=en) · v1.0.0
+[Windows download](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [Try in the browser](https://liuyonghui700425.github.io/BarcodeLabelPrinter/app/?lang=en) · v1.0.0
 
 ![Barcode Label Printer main window](docs/screenshots/app-en.png)
 
@@ -43,7 +43,7 @@ The build is unsigned, so Windows SmartScreen may say “unknown publisher”.
 Only download it from this repository's Releases page and compare the hash.
 
 The same web application is also available at
-[liuyonghui700425.github.io/BarcodeLabelPrinter](https://liuyonghui700425.github.io/BarcodeLabelPrinter/).
+[liuyonghui700425.github.io/BarcodeLabelPrinter/app/](https://liuyonghui700425.github.io/BarcodeLabelPrinter/app/?lang=en).
 It runs entirely in the browser; the Excel demo on that page never uploads your
 workbook anywhere.
 
@@ -183,10 +183,10 @@ decode of 8 generated symbols with zxing-cpp.
 
 ## License
 
-Barcode Label Printer 1.0.0 is free for personal and internal business use under
-the [software use terms](LICENSE.md). Copyright © 2026 Liu Yonghui. The source
-repository is public for viewing and building unmodified copies, but this is
-not an open-source licence. Third-party components remain under their own
-licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The in-app
-**About** dialog (footer → About) carries the same copyright and portable-use
-notes.
+Barcode Label Printer 1.0.0 is open source under the [MIT License](LICENSE.md).
+Copyright © 2026 Liu Yonghui. You may use, copy, modify, merge, publish,
+distribute, sublicense and sell copies, including commercially, provided the
+copyright and permission notice are retained. The software is provided “as is”,
+without warranty. Third-party components remain under their own licenses — see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The in-app **About** dialog
+(footer → About) carries the same copyright, MIT and portable-use notes.

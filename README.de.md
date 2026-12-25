@@ -8,7 +8,7 @@
 
 **Grüne Software ohne Installation: Code-128-Etikettendruck offline für die Lagerhalle.**
 
-[Windows-Download](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [Im Browser testen](https://liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=de) · v1.0.0
+[Windows-Download](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [Im Browser testen](https://liuyonghui700425.github.io/BarcodeLabelPrinter/app/?lang=de) · v1.0.0
 
 ![Hauptfenster von Barcode Label Printer](docs/screenshots/app-de.png)
 
@@ -45,7 +45,7 @@ Herausgeber“ melden. Bitte nur von der Releases-Seite dieses Repositories
 herunterladen und den SHA-256-Wert vergleichen.
 
 Dieselbe Webanwendung steht auch unter
-[liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=de](https://liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=de)
+[liuyonghui700425.github.io/BarcodeLabelPrinter/app/?lang=de](https://liuyonghui700425.github.io/BarcodeLabelPrinter/app/?lang=de)
 zur Verfügung. Sie läuft vollständig im Browser; die Excel-Demo auf dieser Seite
 lädt keine Arbeitsmappe hoch.
 
@@ -190,10 +190,12 @@ von 8 erzeugten Symbolen mit zxing-cpp sind erfolgreich.
 
 ## Lizenz
 
-Barcode Label Printer 1.0.0 ist für persönliche und interne geschäftliche Nutzung
-unter den [Software-Nutzungsbedingungen](LICENSE.md) kostenlos. Copyright © 2026
-Liu Yonghui. Das Quellcode-Repository ist öffentlich einsehbar und kann zum Bauen
-unveränderter Kopien verwendet werden; dies ist keine Open-Source-Lizenz.
-Komponenten Dritter unterliegen ihren eigenen Lizenzen – siehe
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Der Dialog **Über die Software**
-in der Fußzeile enthält dieselben Copyright- und Portabilitätshinweise.
+Barcode Label Printer 1.0.0 ist Open Source unter der [MIT-Lizenz](LICENSE.md).
+Copyright © 2026 Liu Yonghui. Kopien dürfen kostenlos verwendet, kopiert,
+verändert, zusammengeführt, veröffentlicht, verteilt, unterlizenziert und
+verkauft werden – auch kommerziell –, sofern der Copyright-Hinweis und die
+Genehmigung beibehalten werden. Die Software wird „wie besehen“ ohne
+Gewährleistung bereitgestellt. Komponenten Dritter unterliegen ihren eigenen
+Lizenzen – siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Der Dialog
+**Über die Software** in der Fußzeile enthält dieselben Hinweise zu Copyright,
+MIT-Lizenz und portabler Nutzung.
