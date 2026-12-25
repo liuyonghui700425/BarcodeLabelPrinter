@@ -1,20 +1,27 @@
 # Barcode Label Printer
 
-**Standalone, offline Code 128 label printing for the warehouse floor.**
+<p align="center">
+  <a href="README.zh-CN.md"><img src="docs/lang/zh.svg" alt="简体中文" height="32"></a>
+  <a href="README.md"><img src="docs/lang/en-active.svg" alt="English" height="32"></a>
+  <a href="README.de.md"><img src="docs/lang/de.svg" alt="Deutsch" height="32"></a>
+</p>
 
-[简体中文](README.zh-CN.md) · [Windows download](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [Try in the browser](https://liuyonghui700425.github.io/BarcodeLabelPrinter/) · v1.0.0
+**Green, no-install, offline Code 128 label printing for the warehouse floor.**
+
+[Windows download](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [Try in the browser](https://liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=en) · v1.0.0
 
 ![Barcode Label Printer main window](docs/screenshots/app-en.png)
 
 Barcode Label Printer is the barcode-printing module from the author's hardware
 management program, separated from that system and rewritten as an independent
-application. It needs no management-system login, database, Python installation
-or internet connection. Scan or type a list, import an Excel column, check the
-adjustable preview, and print.
+application. It is **green, no-install software**: extract the ZIP and run it.
+No installer, administrator rights, management-system login, database, Python or
+Node.js installation, or internet connection is needed. Scan or type a list,
+import an Excel column, check the adjustable preview, and print.
 
 ## Download and run
 
-**Windows 10/11 x64 · portable ZIP · no installation · no Python or Node.js needed**
+**Windows 10/11 x64 · green portable ZIP · no installation · no Python or Node.js needed**
 
 1. Download
    [BarcodeLabelPrinter-1.0.0-windows-x64.zip](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/download/v1.0.0/BarcodeLabelPrinter-1.0.0-windows-x64.zip)
@@ -54,11 +61,13 @@ workbook anywhere.
   page margin, caption size and border; the live totals show labels, pages and
   labels per page.
 - **Adjustable print preview.** Horizontal offset, barcode width, vertical
-  offset, barcode height and caption size each have a live slider. Millimetre
-  rulers surround the paper, A4 has fit/100% zoom, and an overflow warning
-  appears when content leaves the printable area. Reset returns the dimensions
-  and offsets to their opening values; adjusted sizes are written back to the
-  print settings.
+  offset, barcode height and caption size each have a live slider with a wider
+  teal value-fill track. Millimetre rulers, 5 mm ticks, a header drag hint and
+  paper selector (4×6, 4×8, A4 portrait/landscape) make calibration direct.
+  A4 has fit/100% zoom, an overflow warning appears when content leaves the
+  printable area, and a WYSIWYG guide below the print list explains what the
+  preview sliders control. Reset restores the opening dimensions and offsets;
+  adjusted sizes are written back to the print settings.
 - **Real system printing.** Print builds a self-contained document with exact
   `@page` size and margin rules, then opens the browser's normal print dialog
   from a hidden iframe. The application chrome and preview rulers are never
@@ -175,6 +184,9 @@ decode of 8 generated symbols with zxing-cpp.
 ## License
 
 Barcode Label Printer 1.0.0 is free for personal and internal business use under
-the [software use terms](LICENSE.md); it is not presented as an open-source
-grant. Third-party components remain under their own licenses — see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+the [software use terms](LICENSE.md). Copyright © 2026 Liu Yonghui. The source
+repository is public for viewing and building unmodified copies, but this is
+not an open-source licence. Third-party components remain under their own
+licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The in-app
+**About** dialog (footer → About) carries the same copyright and portable-use
+notes.

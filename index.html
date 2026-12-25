@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#153950">
-  <meta name="description" content="Standalone offline barcode label printer with Code 128, Excel import and an adjustable print preview.">
+  <meta name="description" content="Green, no-install, offline Code 128 barcode label printer for Windows with Excel import and an adjustable print preview.">
   <title>Barcode Label Printer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23153950'/%3E%3Cg fill='%235ad7e2'%3E%3Crect x='13' y='15' width='5' height='34' rx='1'/%3E%3Crect x='22' y='15' width='9' height='34' rx='1'/%3E%3Crect x='35' y='15' width='5' height='34' rx='1'/%3E%3Crect x='44' y='15' width='8' height='34' rx='1'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/styles.css">
@@ -255,12 +255,15 @@
       <span>v<span data-version></span></span>
       <span class="footer-separator" aria-hidden="true">·</span>
       <span>Code 128B</span>
+      <span class="footer-separator" aria-hidden="true">·</span>
+      <button type="button" id="open-about" class="footer-about" data-i18n="about.open">关于本软件</button>
     </footer>
   </div>
 
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
   <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-heading"></dialog>
   <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"></dialog>
+  <dialog id="about-dialog" class="help-dialog about-dialog" aria-labelledby="about-title"></dialog>
 
   <noscript>
     <div class="noscript-card">This application needs JavaScript. Use the Windows app or enable JavaScript in your browser.</div>

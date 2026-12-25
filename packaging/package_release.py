@@ -30,6 +30,8 @@ def main() -> int:
     for name in [
         "README.md",
         "README.zh-CN.md",
+        "README.de.md",
+        "RELEASE_NOTES.md",
         "BUILD.md",
         "LICENSE.md",
         "THIRD_PARTY_NOTICES.md",
@@ -44,7 +46,8 @@ def main() -> int:
         shutil.copytree(licenses, staging / "licenses")
     shutil.copy2(ROOT / "BarcodeLabelPrinter-demo.xlsx", staging / "BarcodeLabelPrinter-demo.xlsx")
     (staging / "VERSION.txt").write_text(
-        f"Barcode Label Printer {version}\nWindows x64 portable build\n", encoding="utf-8"
+        f"Barcode Label Printer {version}\nWindows x64 green portable build - no installation required\n",
+        encoding="utf-8",
     )
 
     asset_name = f"BarcodeLabelPrinter-{version}-windows-x64.zip"

@@ -1,16 +1,22 @@
 # 条码标签打印 · Barcode Label Printer
 
-**为仓库现场打造的独立、离线 Code 128 标签打印工具。**
+<p align="center">
+  <a href="README.zh-CN.md"><img src="docs/lang/zh-active.svg" alt="简体中文" height="32"></a>
+  <a href="README.md"><img src="docs/lang/en.svg" alt="English" height="32"></a>
+  <a href="README.de.md"><img src="docs/lang/de.svg" alt="Deutsch" height="32"></a>
+</p>
 
-[English](README.md) · [Windows 下载](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [在线体验](https://liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=zh) · v1.0.0
+**绿色免安装、独立离线的 Code 128 标签打印工具，为仓库现场打造。**
+
+[Windows 下载](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/latest) · [在线体验](https://liuyonghui700425.github.io/BarcodeLabelPrinter/?lang=zh) · v1.0.0
 
 ![条码标签打印主界面](docs/screenshots/app-zh.png)
 
-本程序由原五金件管理程序中的条码打印模块拆分、重写而来。它不再依赖原管理系统的登录、数据库、后端接口或页面外壳，也不需要安装 Python。直接扫描录入或从 Excel 导入，在可调标尺的预览中确认位置和尺寸，然后调用系统打印。
+本程序由原五金件管理程序中的条码打印模块拆分、重写而来。它是**绿色免安装的便携软件**：下载 ZIP、解压整个文件夹即可直接运行，无需安装程序、无需管理员权限，不需要另装 Python、Node.js、数据库，也不需要联网。它不依赖原管理系统的登录、后端接口或页面外壳。直接扫描录入或从 Excel 导入，在可调标尺的预览中确认位置和尺寸，然后调用系统打印。
 
 ## 下载与运行
 
-**Windows 10/11 x64 · 便携 ZIP · 免安装 · 无需另装 Python 或 Node.js**
+**Windows 10/11 x64 · 绿色便携 ZIP · 免安装 · 无需管理员权限、Python 或 Node.js**
 
 1. 下载 [BarcodeLabelPrinter-1.0.0-windows-x64.zip](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/download/v1.0.0/BarcodeLabelPrinter-1.0.0-windows-x64.zip) 和 [SHA256SUMS.txt](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/download/v1.0.0/SHA256SUMS.txt)。
 2. **把整个 ZIP 解压**，运行 `BarcodeLabelPrinter` 文件夹里的 `BarcodeLabelPrinter.exe`。`_internal` 文件夹必须和 exe 放在一起。
@@ -33,7 +39,7 @@ Get-Content .\SHA256SUMS.txt
 - **Excel 导入**：支持 `.xlsx`、`.xlsm`、`.xls`。选择工作表与条码列，先预览可导入数量，再一键加入，每条默认 1 张。**Excel 里带前导零的数字格式会按显示文本保留。**
 - **Code 128B**：带标准校验位，生成可拉伸的内联 SVG 条码和下方说明文字。
 - **四种纸张**：4×6 英寸、4×8 英寸标签纸，以及 A4 纵向、A4 横向。可调条码宽度、高度、横向间距、纵向间距、页边距、文字字号和边框；实时显示标签总数、页数、每页最多张数。
-- **可调打印预览**：左右位置、条码宽度、上下位置、条码高度、说明文字字号各有一个实时滑块；纸张上边和右边带毫米刻度；A4 支持适合窗口 / 实际大小 100% 缩放；内容超出可打印区域时显示警告。调整后的宽度、高度、字号会同步回打印设置，“恢复初始值”可复位。
+- **可调打印预览**：左右位置、条码宽度、上下位置、条码高度、说明文字字号各有一个实时填充滑块；纸张上边和右边带毫米刻度，预览表头会提示拖动滑块，并可直接切换 4×6、4×8、A4 纵向/横向纸张；A4 支持适合窗口 / 实际大小 100% 缩放，内容超出可打印区域时显示警告。右侧“所见即所得”说明会提示这些调节的作用。调整后的宽度、高度、字号会同步回打印设置，“恢复初始值”可复位。
 - **系统打印**：点击打印时生成独立的自包含打印文档，用精确的 `@page` 纸张尺寸和边距，通过隐藏 iframe 打开系统打印对话框。界面和预览标尺不会进入打印内容。
 - **本地处理**：打印列表草稿和设置自动保存在本机浏览器；无账号、无遥测、无上传、无数据库、无外部字体或 CDN 请求。界面右上角始终显示 **中文 / English / Deutsch** 三个语言按钮，点击即可切换。
 
@@ -112,4 +118,4 @@ build.ps1                   PyInstaller 构建脚本
 
 ## 许可
 
-Barcode Label Printer 1.0.0 按 [软件使用条款](LICENSE.md) 供个人及企业内部业务免费使用，并非开源许可授予。第三方组件适用各自许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Barcode Label Printer 1.0.0 按 [软件使用条款](LICENSE.md) 供个人及企业内部业务免费使用。版权归 © 2026 Liu Yonghui 所有。源代码仓库已公开，可供查看和构建未修改的版本，但这并不构成开源许可。第三方组件适用各自许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。程序底部“关于本软件”中也提供同样的版权和绿色免安装说明。

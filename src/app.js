@@ -959,6 +959,38 @@ function openHelpDialog() {
   $("[data-help-close]", dialog).addEventListener("click", () => dialog.close());
 }
 
+function openAboutDialog() {
+  const dialog = $("#about-dialog");
+  if (dialog.open) return;
+  const section = (titleKey, bodyKey) =>
+    `<section class="about-section"><h3>${escapeHtml(t(titleKey))}</h3><p>${escapeHtml(t(bodyKey))}</p></section>`;
+  dialog.innerHTML =
+    `<div class="help-shell about-shell">` +
+    `<header class="help-header about-header"><span class="help-header-icon">${renderIcon("info", 20)}</span>` +
+    `<div><h2 id="about-title">${escapeHtml(t("about.title"))}</h2>` +
+    `<p>${escapeHtml(t("about.subtitle"))}</p></div></header>` +
+    `<div class="help-body about-body">` +
+    `<div class="about-brand-row"><span class="about-brand-icon">${renderIcon("barcode", 28)}</span>` +
+    `<div><strong>Barcode Label Printer</strong><span>${escapeHtml(t("about.tagline"))}</span></div>` +
+    `<em>v${escapeHtml(APP_VERSION)}</em></div>` +
+    `<p class="about-copyright">© 2026 Liu Yonghui. ${escapeHtml(t("about.rights"))}</p>` +
+    section("about.portableTitle", "about.portableBody") +
+    section("about.licenseTitle", "about.licenseBody") +
+    section("about.thirdPartyTitle", "about.thirdPartyBody") +
+    section("about.disclaimerTitle", "about.disclaimerBody") +
+    `<section class="about-section about-source"><h3>${escapeHtml(t("about.source"))}</h3>` +
+    `<a href="https://github.com/liuyonghui700425/BarcodeLabelPrinter" target="_blank" rel="noopener noreferrer">` +
+    `github.com/liuyonghui700425/BarcodeLabelPrinter</a></section>` +
+    `</div>` +
+    `<footer class="help-footer about-footer"><span class="help-version">${escapeHtml(
+      t("help.version", { version: APP_VERSION }),
+    )}</span><button type="button" class="btn primary" data-about-close>${escapeHtml(
+      t("help.close"),
+    )}</button></footer></div>`;
+  dialog.showModal();
+  $("[data-about-close]", dialog).addEventListener("click", () => dialog.close());
+}
+
 // ---------------------------------------------------------------------------
 // Language
 // ---------------------------------------------------------------------------
@@ -1008,6 +1040,7 @@ function bindEvents() {
     languageButtons[index].focus();
   });
   $("#help-button").addEventListener("click", openHelpDialog);
+  $("#open-about").addEventListener("click", openAboutDialog);
 
   for (const tab of $$(".tab")) {
     tab.addEventListener("click", () => activateTab(tab.dataset.tab));

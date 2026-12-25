@@ -168,6 +168,28 @@ try {
   await page.waitForFunction(() => !document.querySelector("#help-dialog").open);
   log("help dialog opens and closes with Escape");
 
+  assert.match(await page.locator(".brand-copy p").textContent(), /Portable, no installation/);
+  await page.locator("#open-about").click();
+  await page.locator("#about-dialog").waitFor({ state: "visible" });
+  assert.equal((await page.locator("#about-title").textContent()).trim(), "About this software");
+  const aboutText = await page.locator("#about-dialog").innerText();
+  assert.match(aboutText, /© 2026 Liu Yonghui\. All rights reserved\./);
+  assert.match(aboutText, /Portable · no installation/);
+  assert.match(aboutText, /No installer, administrator rights, Python, Node\.js or database is required/);
+  assert.match(aboutText, /THIRD_PARTY_NOTICES\.md/);
+  assert.match(aboutText, /Publicly available source code is not an open-source licence/);
+  assert.equal(
+    await page.locator("#about-dialog .about-source a").getAttribute("href"),
+    "https://github.com/liuyonghui700425/BarcodeLabelPrinter",
+  );
+  if (SCREENSHOT_DIR) {
+    await page.waitForTimeout(120);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "about-en.png") });
+  }
+  await page.locator("#about-dialog [data-about-close]").click();
+  await page.waitForFunction(() => !document.querySelector("#about-dialog").open);
+  log("About dialog shows Liu Yonghui copyright, green portable use, licence and source link");
+
   console.log("Direct input, validation and row editing");
   await page.locator("#direct-values").fill("HW-1001-001\nHW-1002-010\nHW-1003-004");
   await page.locator("#direct-quantity").fill("2");
@@ -307,6 +329,11 @@ try {
   );
   if (SCREENSHOT_DIR) {
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "app-en.png") });
+    await page.locator('.language-button[data-locale="de"]').click();
+    await page.waitForTimeout(220);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "app-de.png") });
+    await page.locator('.language-button[data-locale="en"]').click();
+    await page.waitForTimeout(220);
   }
   const desktopViewport = await page.evaluate(() => ({
     height: window.innerHeight,
@@ -596,6 +623,14 @@ try {
   assert.equal(await page.locator("#open-preview").innerText(), "预览并打印");
   assert.match(await page.locator(".wysiwyg-tip").innerText(), /所见即所得/);
   assert.match(await page.locator(".wysiwyg-tip").innerText(), /左右位置、上下位置、宽度、高度和文字大小/);
+  assert.match(await page.locator(".brand-copy p").textContent(), /绿色免安装/);
+  await page.locator("#open-about").click();
+  await page.locator("#about-dialog").waitFor({ state: "visible" });
+  assert.equal((await page.locator("#about-title").textContent()).trim(), "关于本软件");
+  assert.match(await page.locator("#about-dialog").innerText(), /© 2026 Liu Yonghui\. 保留所有权利。/);
+  assert.match(await page.locator("#about-dialog").innerText(), /绿色便携 · 无需安装/);
+  await page.locator("#about-dialog [data-about-close]").click();
+  await page.waitForFunction(() => !document.querySelector("#about-dialog").open);
   assert.match(await page.locator("#list-count").textContent(), /15 条记录 · 18 个标签/);
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
   assert.equal(await page.evaluate(() => localStorage.getItem("blp.lang")), "zh");

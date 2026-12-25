@@ -15,7 +15,7 @@ VSVersionInfo(
         u'040904B0',
         [
           StringStruct(u'CompanyName', u'Liu Yonghui'),
-          StringStruct(u'FileDescription', u'Barcode Label Printer'),
+          StringStruct(u'FileDescription', u'Barcode Label Printer - Portable, No Installation'),
           StringStruct(u'FileVersion', u'1.0.0'),
           StringStruct(u'InternalName', u'BarcodeLabelPrinter'),
           StringStruct(u'LegalCopyright', u'Copyright (c) 2026 Liu Yonghui'),

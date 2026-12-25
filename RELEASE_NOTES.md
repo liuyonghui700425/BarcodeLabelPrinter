@@ -1,8 +1,8 @@
 # Barcode Label Printer v1.0.0 · Windows x64
 
-**独立、离线、免安装的 Code 128 条码标签打印工具 · Standalone offline label printing**
+**绿色免安装、独立离线的 Code 128 条码标签打印工具 · Green, no-install, standalone offline label printing**
 
-This is the first independent release of the barcode-printing module rewritten from the author's hardware management program. No login, database, server API, Python installation or internet connection is needed.
+This is the first independent release of the barcode-printing module rewritten from the author's hardware management program. It is **green, no-install software**: download the ZIP, extract it and run. No installer, administrator rights, login, database, server API, Python installation or internet connection is needed.
 
 ## Download
 
@@ -25,6 +25,7 @@ Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, an
 - Easier-to-use preview controls: wider 8 px tracks, a larger thumb, teal value-fill, finer 5 mm ruler ticks, readable end labels and a header hint explaining that dragging the sliders adjusts the barcode.
 - Preview header paper selector (4×6, 4×8, A4 portrait/landscape) reopens the preview on the new stock immediately; vertical thumbs are centred on their rails and the teal fill follows each drag.
 - Red row delete icons and a clear WYSIWYG guide below the print list on the right: after Preview & print, adjust left/right and up/down position, width, height and text size; the preview is what prints.
+- In-app About dialog with © 2026 Liu Yonghui copyright, green portable-use notes, licence, third-party and printing-disclaimer information. README pages offer 简体中文 / English / Deutsch buttons and German documentation is included.
 - Portable Windows launcher with a dedicated browser profile, localhost-only static server and automatic exit when the last window closes.
 
 ## Quick start / 快速开始
@@ -42,7 +43,7 @@ Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, an
 - The build is unsigned. Windows SmartScreen may warn about an unknown publisher; verify the SHA-256 from `SHA256SUMS.txt`.
 - Tested on Windows 11 x64 with Microsoft Edge 159 (headless real-browser E2E, including the actual print HTML rendered to PDF). 46 Node unit tests and 8 independent zxing-cpp decodes pass.
 - The launcher disables only Edge's optional `RendererAppContainer` layer for compatibility with PyInstaller; Chromium's normal renderer sandbox stays enabled. It never uses `--no-sandbox`.
-- Source, issues and documentation: https://github.com/liuyonghui700425/BarcodeLabelPrinter
+- Public source, issues and documentation: https://github.com/liuyonghui700425/BarcodeLabelPrinter
 - Browser version: https://liuyonghui700425.github.io/BarcodeLabelPrinter/
 - Free for personal and internal business use under the included software use terms. Third-party notices are included.
 

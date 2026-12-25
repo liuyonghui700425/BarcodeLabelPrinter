@@ -38,6 +38,15 @@ in the author's hardware management system.
   preview sliders adjust position, width, height and text size before printing.
 - Source-mode responses now send `Cache-Control: no-store` for every asset so
   an updated interface is never hidden by a stale browser module.
+- In-app **About** dialog (footer link) with © 2026 Liu Yonghui copyright,
+  green/no-install explanation, licence summary, third-party notice, printing
+  disclaimer and a public GitHub source link, fully translated into all three
+  interface languages. Header tagline and help footer now emphasise the
+  portable, no-installation edition.
+- GitHub project documentation now opens with local SVG **简体中文 / English /
+  Deutsch** buttons linking to three matching README files. The Windows ZIP
+  includes the German README too; packaging metadata describes the portable,
+  no-installation build.
 - Self-contained print document delivered to the browser's print dialog through
   a hidden iframe; page sizes are emitted as CSS `@page` rules.
 - Local autosave draft, restored on the next visit, with a clear-list action.
