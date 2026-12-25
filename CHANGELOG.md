@@ -1,0 +1,49 @@
+# Changelog
+
+## 1.0.0 — 2026-12-25
+
+First independent release, rewritten from the barcode-printing module embedded
+in the author's hardware management system.
+
+### Added
+
+- Standalone offline web application with no login, database or backend API.
+- China-first trilingual interface: 简体中文, English and Deutsch, with a language
+  selector and persisted preference.
+- Direct scan/type entry, per-value quantities from 1 to 999, inline editing and
+  deletion, plus live label/page statistics.
+- Local Excel import for `.xlsx`, `.xlsm` and legacy `.xls`: worksheet and
+  column selection, preview counts and samples, formatted numeric cells keep
+  leading zeros, 10,000-row cap and 25 MB size guard.
+- Code 128B encoder using the standard check symbol; independent verification
+  with zxing-cpp in addition to Node unit tests.
+- 4×6 in, 4×8 in, A4 portrait and A4 landscape layouts with barcode width,
+  height, gaps, margin, caption size and border settings.
+- Modal print preview with horizontal/vertical offsets, width, height and
+  caption size sliders; millimetre rulers; A4 fit/100% zoom; overflow warning;
+  reset; and two-way synchronisation with the print settings.
+- Self-contained print document delivered to the browser's print dialog through
+  a hidden iframe; page sizes are emitted as CSS `@page` rules.
+- Local autosave draft, restored on the next visit, with a clear-list action.
+- Portable Windows x64 launcher that opens a dedicated Edge/Chrome app window,
+  runs only on `127.0.0.1`, hands the browser a cleaned environment, and exits
+  when the last app window closes.
+- Application icon, demo workbook, screenshots, sample printed PDF, build
+  script and release packager.
+
+### Improved over the embedded module
+
+- Excel parsing moved from a Python server endpoint into the browser; legacy
+  `.xls` is also accepted and formatted numbers are no longer flattened.
+- Rebuilt interface with accessible labels, keyboard tabs, visible validation
+  and clearer error messages.
+- Draft recovery, language switching and responsive single-column mode.
+- Explicit 20,000-label single-run guard, duplicate/oversize workbook guards,
+  and a documented reason for the Chromium `RendererAppContainer` flag.
+
+### Compatibility
+
+- Barcode data is still Code 128B with the same ASCII 32–126 range and trimming
+  behaviour as the original module. Page geometry follows the original layout
+  formulas (4×6 = 102×152 mm, 4×8 = 102×203 mm, A4). The 20,000-label preview cap
+  is new.

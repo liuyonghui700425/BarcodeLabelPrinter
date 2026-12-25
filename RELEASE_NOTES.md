@@ -1,0 +1,44 @@
+# Barcode Label Printer v1.0.0 · Windows x64
+
+**独立、离线、免安装的 Code 128 条码标签打印工具 · Standalone offline label printing**
+
+This is the first independent release of the barcode-printing module rewritten from the author's hardware management program. No login, database, server API, Python installation or internet connection is needed.
+
+## Download
+
+- [BarcodeLabelPrinter-1.0.0-windows-x64.zip](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/download/v1.0.0/BarcodeLabelPrinter-1.0.0-windows-x64.zip)
+- [SHA256SUMS.txt](https://github.com/liuyonghui700425/BarcodeLabelPrinter/releases/download/v1.0.0/SHA256SUMS.txt)
+
+Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, and run the exe. Windows 10/11 x64 and an installed Microsoft Edge or Google Chrome are required; Edge ships with Windows. No installation or administrator rights are needed.
+
+## Highlights / 更新内容
+
+- Direct scan/type input, quantities 1–999 per value, inline editing and validation.
+- Local Excel import for `.xlsx`, `.xlsm`, `.xls`; worksheet/column preview, 10,000-row and 25 MB limits, leading zeros preserved.
+- Standard Code 128B encoding, independently decoded with zxing-cpp.
+- 4×6 and 4×8 inch label rolls plus A4 portrait/landscape.
+- Live adjustable preview: horizontal/vertical offset, width, height and caption size sliders; millimetre rulers; A4 fit/100% zoom; overflow warning; reset.
+- Self-contained print document with exact `@page` sizes; printed output excludes application chrome and preview rulers.
+- 简体中文 / English / Deutsch, local draft autosave, no telemetry or uploads.
+- Portable Windows launcher with a dedicated browser profile, localhost-only static server and automatic exit when the last window closes.
+
+## Quick start / 快速开始
+
+1. Run `BarcodeLabelPrinter.exe`.
+2. Type or scan one barcode per line and press `Enter`, or use **Excel import** and choose a column.
+3. Choose the paper and open **Preview & print** to fine-tune position and size.
+4. In the system print dialog select the same physical paper (for example `4×6 in` or `A4`), set scale to **100%**, and turn headers and footers off.
+5. Test one label with the real printer, label stock and scanner before production.
+
+`BarcodeLabelPrinter-demo.xlsx` in the ZIP is fictional demo data. The 25 MB Excel cap, 10,000 rows per sheet and 20,000 labels per run are documented in the included READMEs.
+
+## Verification and notes
+
+- The build is unsigned. Windows SmartScreen may warn about an unknown publisher; verify the SHA-256 from `SHA256SUMS.txt`.
+- Tested on Windows 11 x64 with Microsoft Edge 159 (headless real-browser E2E, including the actual print HTML rendered to PDF). 46 Node unit tests and 8 independent zxing-cpp decodes pass.
+- The launcher disables only Edge's optional `RendererAppContainer` layer for compatibility with PyInstaller; Chromium's normal renderer sandbox stays enabled. It never uses `--no-sandbox`.
+- Source, issues and documentation: https://github.com/liuyonghui700425/BarcodeLabelPrinter
+- Browser version: https://liuyonghui700425.github.io/BarcodeLabelPrinter/
+- Free for personal and internal business use under the included software use terms. Third-party notices are included.
+
+完整中文说明、打印注意事项和限制见压缩包内的 `README.zh-CN.md`，或访问仓库主页。

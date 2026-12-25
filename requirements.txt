@@ -1,0 +1,9 @@
+# Runtime dependencies: none. The desktop launcher uses the Python standard
+# library only and the web app is plain HTML/CSS/JavaScript.
+#
+# The packages below are for building the portable Windows release and for
+# regenerating test fixtures. They are not needed to run the application.
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+openpyxl==3.1.5
+Pillow==12.2.0
