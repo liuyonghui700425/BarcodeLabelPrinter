@@ -299,6 +299,8 @@ try {
   await closeToasts(page);
   assert.equal(await page.locator(".wysiwyg-tip").isVisible(), true);
   assert.match(await page.locator(".wysiwyg-tip").innerText(), /What you see is what you print/);
+  assert.equal(await page.locator(".right-column .wysiwyg-tip").count(), 1);
+  assert.equal(await page.locator(".left-column .wysiwyg-tip").count(), 0);
   assert.equal(
     await page.locator(".row-delete").first().evaluate((element) => getComputedStyle(element).color),
     "rgb(192, 0, 0)",

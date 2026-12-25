@@ -3727,3 +3727,20 @@ input[type="range"]::-moz-range-thumb {
   font-size: 11.5px;
   line-height: 1.6;
 }
+
+/* Two-column layout: keep the WYSIWYG note below the print list and reserve
+   its height inside the right column, so the page keeps its previous footprint. */
+@media (min-width: 1011px) {
+  .right-column {
+    height: calc(100vh - 158px);
+    min-height: 580px;
+    max-height: 1010px;
+  }
+
+  .right-column .list-card {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+}

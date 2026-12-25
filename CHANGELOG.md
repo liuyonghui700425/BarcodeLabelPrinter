@@ -34,7 +34,7 @@ in the author's hardware management system.
   form update together. Vertical thumb positions now centre on their 8 px rails
   and the teal fill tracks both vertical sliders live as they are dragged.
 - Row trash buttons are red for clearer delete affordance. A three-language
-  “What you see is what you print” tip under Print setup explains that the
+  “What you see is what you print” tip below the print list on the right explains that the
   preview sliders adjust position, width, height and text size before printing.
 - Source-mode responses now send `Cache-Control: no-store` for every asset so
   an updated interface is never hidden by a stale browser module.
