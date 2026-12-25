@@ -40,10 +40,12 @@ export function renderPagesHtml(layout) {
 
 function rulerTicks(lengthMm, axis) {
   const ticks = [];
-  for (let millimetres = 0; millimetres <= Math.floor(lengthMm / 10) * 10; millimetres += 10) {
+  const lastMajor = Math.floor(lengthMm / 10) * 10;
+  for (let millimetres = 0; millimetres <= lastMajor; millimetres += 5) {
+    const major = millimetres % 10 === 0;
     ticks.push(
-      `<span class="barcode-paper-tick barcode-paper-tick-${axis}" style="--tick:${millimetres}mm">` +
-        `<i></i><b>${millimetres}</b></span>`,
+      `<span class="barcode-paper-tick barcode-paper-tick-${axis} ${major ? "is-major" : "is-minor"}" ` +
+        `style="--tick:${millimetres}mm"><i></i>${major ? `<b>${millimetres}</b>` : ""}</span>`,
     );
   }
   return ticks.join("");

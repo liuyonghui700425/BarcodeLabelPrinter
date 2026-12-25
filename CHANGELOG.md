@@ -24,6 +24,11 @@ in the author's hardware management system.
   reset; and two-way synchronisation with the print settings.
 - Horizontal and vertical preview sliders now share the same 4 px track
   thickness; the vertical thumb stays centred on its track.
+- Preview sliders doubled to an 8 px track with a 20 px draggable thumb and a
+  teal filled-from-minimum portion, so the current value is visible at a glance.
+  Rulers gained 5 mm minor ticks, teal 10 mm major ticks, darker aligned labels
+  and compact `mm` badges. The preview header now tells users to drag the
+  sliders to adjust position, size and caption text.
 - Self-contained print document delivered to the browser's print dialog through
   a hidden iframe; page sizes are emitted as CSS `@page` rules.
 - Local autosave draft, restored on the next visit, with a clear-list action.

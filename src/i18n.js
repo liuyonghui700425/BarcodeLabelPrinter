@@ -121,6 +121,7 @@ const MESSAGES = {
     "preview.overflowConfirm": "部分内容超出可打印区域，仍要打印吗？",
     "preview.pagesAria": "打印预览页面",
     "preview.controlsAria": "调整条码位置和尺寸",
+    "preview.dragHint": "拖动滑块可调整位置、尺寸和字号",
     "preview.documentTitle": "条码标签",
 
     "help.title": "使用帮助",
@@ -256,6 +257,7 @@ const MESSAGES = {
     "preview.overflowConfirm": "Some content is outside the printable area. Print anyway?",
     "preview.pagesAria": "Print preview pages",
     "preview.controlsAria": "Adjust barcode position and size",
+    "preview.dragHint": "Drag the sliders to adjust position, size and text",
     "preview.documentTitle": "Barcode Labels",
 
     "help.title": "How it works",
@@ -391,6 +393,7 @@ const MESSAGES = {
     "preview.overflowConfirm": "Einige Inhalte liegen außerhalb des Druckbereichs. Trotzdem drucken?",
     "preview.pagesAria": "Seiten der Druckvorschau",
     "preview.controlsAria": "Barcode-Position und -Größe anpassen",
+    "preview.dragHint": "Regler ziehen, um Position, Größe und Text anzupassen",
     "preview.documentTitle": "Barcode-Etiketten",
 
     "help.title": "So funktioniert's",

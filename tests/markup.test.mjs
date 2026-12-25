@@ -75,8 +75,24 @@ test("preview rulers show 100 mm and 150 mm endpoints for label stock", () => {
   const frames = renderPreviewFrames(sampleLayout({ paper: "4x8" }));
   assert.match(frames, /--paper-height:203mm/);
   assert.match(frames, /--tick:200mm/);
-  assert.equal((frames.match(/class="barcode-paper-tick barcode-paper-tick-x"/g) || []).length, 11);
-  assert.equal((frames.match(/class="barcode-paper-tick barcode-paper-tick-y"/g) || []).length, 21);
+  assert.equal(
+    (frames.match(/class="barcode-paper-tick barcode-paper-tick-x is-major"/g) || []).length,
+    11,
+  );
+  assert.equal(
+    (frames.match(/class="barcode-paper-tick barcode-paper-tick-y is-major"/g) || []).length,
+    21,
+  );
+  assert.equal(
+    (frames.match(/class="barcode-paper-tick barcode-paper-tick-x is-minor"/g) || []).length,
+    10,
+  );
+  assert.equal(
+    (frames.match(/class="barcode-paper-tick barcode-paper-tick-y is-minor"/g) || []).length,
+    20,
+  );
+  assert.match(frames, /--tick:155mm/);
+  assert.match(frames, /is-minor" style="--tick:155mm"><i><\/i><\/span>/);
 });
 
 test("print CSS uses matching page sizes and no on-screen ruler chrome", () => {

@@ -361,6 +361,12 @@ try {
   const previewSummary = await page.locator("#preview-dialog [data-summary]").textContent();
   assert.match(previewSummary, /A4 portrait/);
   assert.match(previewSummary, /18 labels · 2 pages · 2 columns × 7 rows/);
+  assert.equal(await page.locator("#preview-dialog .preview-drag-hint").isVisible(), true);
+  assert.match(
+    await page.locator("#preview-dialog .preview-drag-hint").textContent(),
+    /Drag the sliders to adjust position, size and text/,
+  );
+  assert.ok((await page.locator("#preview-dialog .barcode-paper-tick.is-minor").count()) > 0);
   assert.equal(await page.locator("#preview-dialog .barcode-paper-frame").count(), 2);
   assert.equal(await page.locator("#preview-dialog .barcode-print-page").count(), 2);
   assert.equal(await page.locator("#preview-dialog .barcode-label").count(), 18);
@@ -401,6 +407,12 @@ try {
 
   await setRange(page, '#preview-dialog [data-control="offsetX"]', 5);
   assert.equal(await page.locator('#preview-dialog [data-value="offsetX"]').textContent(), "5 mm");
+  assert.match(
+    await page
+      .locator('#preview-dialog [data-control="offsetX"]')
+      .evaluate((element) => element.style.getPropertyValue("--range-fill")),
+    /^\d+(\.\d+)?%$/,
+  );
   assert.equal(
     await page.locator("#preview-dialog .barcode-print-page").first().evaluate((el) => el.style.getPropertyValue("--offset-x")),
     "5mm",
@@ -566,6 +578,10 @@ try {
   const chineseSummary = await page.locator("#preview-dialog [data-summary]").textContent();
   assert.match(chineseSummary, /18 个标签 · 2 页 · 2 列 × 7 行/);
   assert.equal((await page.locator("#preview-dialog h2").textContent()).trim(), "打印预览");
+  assert.match(
+    await page.locator("#preview-dialog .preview-drag-hint").textContent(),
+    /拖动滑块可调整位置、尺寸和字号/,
+  );
   await page.waitForTimeout(180);
   if (SCREENSHOT_DIR) {
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "preview-zh.png") });

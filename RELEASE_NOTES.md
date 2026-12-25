@@ -22,6 +22,7 @@ Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, an
 - Self-contained print document with exact `@page` sizes; printed output excludes application chrome and preview rulers.
 - Always-visible 中文 / English / Deutsch buttons, local draft autosave, no telemetry or uploads.
 - Print preview sliders share one consistent 4 px track thickness; the app window fits above the taskbar so the caption-size slider and Print button stay visible.
+- Easier-to-use preview controls: wider 8 px tracks, a larger thumb, teal value-fill, finer 5 mm ruler ticks, readable end labels and a header hint explaining that dragging the sliders adjusts the barcode.
 - Portable Windows launcher with a dedicated browser profile, localhost-only static server and automatic exit when the last window closes.
 
 ## Quick start / 快速开始

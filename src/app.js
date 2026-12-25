@@ -632,6 +632,15 @@ function handleListChange(event) {
 // Print preview
 // ---------------------------------------------------------------------------
 
+function updateRangeFill(control) {
+  const minimum = Number(control.min);
+  const maximum = Number(control.max);
+  const value = Number(control.value);
+  if (!Number.isFinite(minimum) || !Number.isFinite(maximum) || maximum <= minimum) return;
+  const fraction = Math.min(1, Math.max(0, (value - minimum) / (maximum - minimum)));
+  control.style.setProperty("--range-fill", `${(fraction * 100).toFixed(1)}%`);
+}
+
 function previewTemplate(layout, editor) {
   const s = layout.settings;
   const paper = layout.paper;
@@ -650,7 +659,10 @@ function previewTemplate(layout, editor) {
     `<div class="preview-shell">` +
     `<header class="preview-header">` +
     `<div class="preview-title-wrap"><span class="preview-title-icon">${renderIcon("printer", 21)}</span>` +
-    `<div><h2 id="preview-heading">${escapeHtml(t("preview.title"))}</h2><p data-summary></p></div></div>` +
+    `<div class="preview-heading-copy"><h2 id="preview-heading">${escapeHtml(t("preview.title"))}</h2>` +
+    `<div class="preview-meta"><p data-summary></p>` +
+    `<span class="preview-drag-hint">${renderIcon("drag", 13)}<span>${escapeHtml(t("preview.dragHint"))}</span></span>` +
+    `</div></div></div>` +
     `<div class="preview-header-tools">` +
     `<span class="preview-warning" data-warning hidden>${renderIcon("warning", 15)}<span>${escapeHtml(t("preview.overflow"))}</span></span>` +
     `${
@@ -812,6 +824,7 @@ function openPreviewDialog() {
         rows: built.rows,
       });
     updateOutputs();
+    for (const control of controls) updateRangeFill(control);
     fitA4();
     updateOverflowWarning();
   };
