@@ -306,34 +306,54 @@ textarea:focus-visible {
   border-color: rgba(255, 255, 255, 0.24);
 }
 
-.language-field {
+.language-switch {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   height: 34px;
-  padding: 0 5px 0 9px;
+  padding: 3px 4px 3px 8px;
   color: #dcebea;
   background: rgba(255, 255, 255, 0.065);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
 }
 
-.language-field select {
-  width: auto;
-  height: 100%;
-  padding: 0 4px;
-  color: inherit;
-  font-size: 12px;
-  font-weight: 600;
+.language-globe {
+  display: grid;
+  margin-right: 3px;
+  color: #bcd3d6;
+  place-items: center;
+}
+
+.language-button {
+  height: 26px;
+  padding: 0 8px;
+  color: #c8dadd;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1;
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 6px;
+  border-radius: 7px;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.language-field select option {
-  color: var(--ink);
-  background: #fff;
+.language-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.language-button.is-active,
+.language-button[aria-pressed="true"] {
+  color: #10232c;
+  background: var(--lime);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.language-button:focus-visible {
+  outline: 3px solid rgba(184, 242, 92, 0.5);
+  outline-offset: 2px;
 }
 
 .workspace {
@@ -1550,6 +1570,10 @@ dialog {
   color: var(--ink);
 }
 
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 dialog::backdrop {
   background: rgba(6, 18, 24, 0.74);
   backdrop-filter: blur(6px);
@@ -1847,6 +1871,18 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
   margin: 0;
   writing-mode: vertical-lr;
   direction: rtl;
+}
+
+/* Vertical ranges use width (not height) for the thickness of the track.
+   Keep it at the same 4 px as the horizontal sliders above. */
+.vertical-slider input[type="range"]::-webkit-slider-runnable-track {
+  width: 4px;
+  height: 100%;
+}
+
+.vertical-slider input[type="range"]::-moz-range-track {
+  width: 4px;
+  height: 100%;
 }
 
 .vertical-slider output {

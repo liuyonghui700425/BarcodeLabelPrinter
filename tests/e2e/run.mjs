@@ -150,6 +150,14 @@ try {
   assert.match(await page.locator("#list-count").textContent(), /Waiting for barcodes/);
   assert.equal((await page.locator("#stat-labels").textContent()).trim(), "—");
   assert.equal(await page.locator("#list-empty").isVisible(), true);
+  assert.deepEqual(
+    await page.locator(".language-button").allTextContents(),
+    ["中文", "English", "Deutsch"],
+  );
+  assert.equal(
+    await page.locator('.language-button[data-locale="en"]').getAttribute("aria-pressed"),
+    "true",
+  );
   log("empty state, default paper and disabled actions");
 
   await page.locator("#help-button").click();
@@ -276,10 +284,10 @@ try {
     await page.setViewportSize({ width: 1440, height: 1120 });
     await page.waitForTimeout(160);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "excel-en.png") });
-    await page.locator("#language-select").selectOption("zh");
+    await page.locator('.language-button[data-locale="zh"]').click();
     await page.waitForTimeout(220);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "excel-zh.png") });
-    await page.locator("#language-select").selectOption("en");
+    await page.locator('.language-button[data-locale="en"]').click();
     await page.waitForTimeout(220);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.waitForTimeout(160);
@@ -531,13 +539,21 @@ try {
 
   await page.waitForTimeout(350);
   console.log("Language and persistence");
-  await page.locator("#language-select").selectOption("zh");
+  await page.locator('.language-button[data-locale="zh"]').click();
   assert.equal((await page.locator("h1").first().textContent()).trim(), "条码标签打印");
   assert.equal(await page.locator("#add-direct").innerText(), "添加到列表");
   assert.equal(await page.locator("#open-preview").innerText(), "预览并打印");
   assert.match(await page.locator("#list-count").textContent(), /15 条记录 · 18 个标签/);
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
   assert.equal(await page.evaluate(() => localStorage.getItem("blp.lang")), "zh");
+  assert.equal(
+    await page.locator('.language-button[data-locale="zh"]').getAttribute("aria-pressed"),
+    "true",
+  );
+  assert.equal(
+    await page.locator('.language-button[data-locale="en"]').getAttribute("aria-pressed"),
+    "false",
+  );
   log("switching the interface to Chinese updates static and dynamic text");
 
   await closeToasts(page);
@@ -561,7 +577,10 @@ try {
   await page.waitForTimeout(500);
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   assert.equal((await page.locator("h1").first().textContent()).trim(), "条码标签打印");
-  assert.equal(await page.locator("#language-select").inputValue(), "zh");
+  assert.equal(
+    await page.locator('.language-button[data-locale="zh"]').getAttribute("aria-pressed"),
+    "true",
+  );
   assert.equal(await page.locator("#list-body tr").count(), 15);
   assert.equal((await page.locator("#stat-labels").textContent()).trim(), "18");
   assert.equal(

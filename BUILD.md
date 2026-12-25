@@ -131,6 +131,10 @@ therefore passes `--disable-features=RendererAppContainer`. This removes only
 that optional Edge layer; the normal Chromium renderer sandbox stays on. The
 project does not use `--no-sandbox`.
 
+The launcher reads the Windows work area and chooses a window size that fits
+above the taskbar on the current display scaling. This avoids the bottom of the
+print preview (caption-size slider and action buttons) being hidden on laptops.
+
 ## Source map
 
 | Path | Responsibility |

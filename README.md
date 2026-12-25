@@ -65,7 +65,8 @@ workbook anywhere.
   printed.
 - **Stays local.** Draft list and settings autosave in this browser only. No
   account, telemetry, upload, database or external font/CDN request. Interface
-  languages: 简体中文, English, Deutsch.
+  languages: 简体中文, English, Deutsch, with three always-visible buttons in
+  the header.
 
 ### Excel import
 

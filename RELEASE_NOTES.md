@@ -19,7 +19,8 @@ Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, an
 - 4×6 and 4×8 inch label rolls plus A4 portrait/landscape.
 - Live adjustable preview: horizontal/vertical offset, width, height and caption size sliders; millimetre rulers; A4 fit/100% zoom; overflow warning; reset.
 - Self-contained print document with exact `@page` sizes; printed output excludes application chrome and preview rulers.
-- 简体中文 / English / Deutsch, local draft autosave, no telemetry or uploads.
+- Always-visible 中文 / English / Deutsch buttons, local draft autosave, no telemetry or uploads.
+- Print preview sliders share one consistent 4 px track thickness; the app window fits above the taskbar so the caption-size slider and Print button stay visible.
 - Portable Windows launcher with a dedicated browser profile, localhost-only static server and automatic exit when the last window closes.
 
 ## Quick start / 快速开始

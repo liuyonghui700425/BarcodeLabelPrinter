@@ -134,6 +134,52 @@ def find_browser() -> str | None:
     return None
 
 
+class _WorkAreaRect(ctypes.Structure):
+    _fields_ = [
+        ("left", ctypes.c_long),
+        ("top", ctypes.c_long),
+        ("right", ctypes.c_long),
+        ("bottom", ctypes.c_long),
+    ]
+
+
+def preferred_window_size() -> tuple[int, int]:
+    """Size the app window to fit inside the Windows work area (above the taskbar)."""
+    if sys.platform == "win32":
+        try:
+            rect = _WorkAreaRect()
+            user32 = ctypes.windll.user32
+            if user32.SystemParametersInfoW(0x0030, 0, ctypes.byref(rect), 0):
+                width = rect.right - rect.left
+                height = rect.bottom - rect.top
+                dpi = 96
+                try:
+                    dpi = int(user32.GetDpiForSystem()) or 96
+                except Exception:
+                    pass
+                scale = dpi / 96.0
+                logical_width = width / scale
+                logical_height = height / scale
+                if logical_width > 0 and logical_height > 0:
+                    fitted = (
+                        int(min(1480, max(960, logical_width - 24))),
+                        int(min(1040, max(600, logical_height - 24))),
+                    )
+                    LOGGER.debug(
+                        "Work area raw=%sx%s dpi=%s logical=%.0fx%.0f -> window=%sx%s",
+                        width,
+                        height,
+                        dpi,
+                        logical_width,
+                        logical_height,
+                        *fitted,
+                    )
+                    return fitted
+        except Exception:
+            LOGGER.debug("Could not read the Windows work area; using default window size", exc_info=True)
+    return (1480, 1040)
+
+
 class PresenceTracker:
     """Anonymous per-window pings used only to know when to stop the local server."""
 
@@ -286,11 +332,12 @@ def make_server(static_root: Path, preferred_port: int | None = None):
 
 def launch_browser(url: str, profile_dir: Path, browser: str, headless: bool):
     profile_dir.mkdir(parents=True, exist_ok=True)
+    window_width, window_height = preferred_window_size()
     args = [
         browser,
         f"--app={url}",
         f"--user-data-dir={profile_dir}",
-        "--window-size=1480,1040",
+        f"--window-size={window_width},{window_height}",
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-extensions",

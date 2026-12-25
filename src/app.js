@@ -639,8 +639,8 @@ function previewTemplate(layout, editor) {
   const widthMax = getWidthLimit(paper, s.margin);
   const heightMax = getHeightLimit(paper, s.margin, editor.fontSize, s.border, editor.offsetY);
   const valueText = (key) => `${formatNumber(editor[key])} ${key === "fontSize" ? "pt" : "mm"}`;
-  const slider = (key, labelKey, min, max, step) =>
-    `<label class="preview-slider">` +
+  const slider = (key, labelKey, min, max, step, extraClass = "") =>
+    `<label class="preview-slider${extraClass ? ` ${extraClass}` : ""}">` +
     `<span class="preview-slider-head"><span>${escapeHtml(t(labelKey))}</span>` +
     `<output data-value="${key}">${escapeHtml(valueText(key))}</output></span>` +
     `<input data-control="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${editor[key]}">` +
@@ -683,7 +683,7 @@ function previewTemplate(layout, editor) {
     `<output data-value="height">${escapeHtml(valueText("height"))}</output></label></aside>` +
     `</div>` +
     `<footer class="preview-footer">` +
-    slider("fontSize", "preview.fontSize", 6, getFontSizeLimit(paper), 1) +
+    slider("fontSize", "preview.fontSize", 6, getFontSizeLimit(paper), 1, "preview-font-slider") +
     `<div class="preview-actions">` +
     `<button type="button" class="btn preview-reset" data-reset>${renderIcon("reset", 17)}<span>${escapeHtml(
       t("preview.reset"),
@@ -937,6 +937,14 @@ function openHelpDialog() {
 // Language
 // ---------------------------------------------------------------------------
 
+function updateLanguageButtons() {
+  for (const button of $$(".language-button")) {
+    const active = button.dataset.locale === getLocale();
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  }
+}
+
 function changeLanguage(locale) {
   if (!["zh", "en", "de"].includes(locale) || locale === getLocale()) return;
   setLocale(locale);
@@ -944,7 +952,7 @@ function changeLanguage(locale) {
   document.documentElement.lang = LOCALE_HTML_LANG[locale];
   document.title = t("app.title");
   applyTranslations(document);
-  $("#language-select").value = locale;
+  updateLanguageButtons();
   renderPaperOptions();
   renderList();
   if (excelWorkbook) updateExcelPreview();
@@ -955,8 +963,24 @@ function changeLanguage(locale) {
 // ---------------------------------------------------------------------------
 
 function bindEvents() {
-  $("#language-select").value = getLocale();
-  $("#language-select").addEventListener("change", (event) => changeLanguage(event.target.value));
+  updateLanguageButtons();
+  const languageButtons = $$(".language-button");
+  for (const button of languageButtons) {
+    button.addEventListener("click", () => changeLanguage(button.dataset.locale));
+  }
+  $("#language-switch").addEventListener("keydown", (event) => {
+    if (!event.target.closest(".language-button")) return;
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const locales = languageButtons.map((button) => button.dataset.locale);
+    let index = locales.indexOf(getLocale());
+    if (event.key === "ArrowLeft") index = (index - 1 + locales.length) % locales.length;
+    if (event.key === "ArrowRight") index = (index + 1) % locales.length;
+    if (event.key === "Home") index = 0;
+    if (event.key === "End") index = locales.length - 1;
+    changeLanguage(locales[index]);
+    languageButtons[index].focus();
+  });
   $("#help-button").addEventListener("click", openHelpDialog);
 
   for (const tab of $$(".tab")) {
