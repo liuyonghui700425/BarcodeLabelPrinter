@@ -29,6 +29,15 @@ in the author's hardware management system.
   Rulers gained 5 mm minor ticks, teal 10 mm major ticks, darker aligned labels
   and compact `mm` badges. The preview header now tells users to drag the
   sliders to adjust position, size and caption text.
+- The preview header can now switch paper stock (4×6, 4×8, A4 portrait or
+  landscape) without closing the dialog; the preview, zoom, limits and settings
+  form update together. Vertical thumb positions now centre on their 8 px rails
+  and the teal fill tracks both vertical sliders live as they are dragged.
+- Row trash buttons are red for clearer delete affordance. A three-language
+  “What you see is what you print” tip under Print setup explains that the
+  preview sliders adjust position, width, height and text size before printing.
+- Source-mode responses now send `Cache-Control: no-store` for every asset so
+  an updated interface is never hidden by a stale browser module.
 - Self-contained print document delivered to the browser's print dialog through
   a hidden iframe; page sizes are emitted as CSS `@page` rules.
 - Local autosave draft, restored on the next visit, with a clear-list action.

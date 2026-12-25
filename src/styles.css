@@ -3630,3 +3630,100 @@ input[type="range"]::-moz-range-thumb {
   background: var(--teal);
   border-radius: 2px;
 }
+
+/* Preview paper switcher, aligned vertical thumbs, red row delete and WYSIWYG tip. */
+.paper-switch-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #d3e3ec;
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.paper-switch-field select {
+  width: auto;
+  height: 32px;
+  padding: 0 8px;
+  margin: 0;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 550;
+  cursor: pointer;
+  background: #1c4864;
+  border: 1px solid #4f7892;
+  border-radius: 3px;
+}
+
+.paper-switch-field select option {
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.paper-switch-field select:focus-visible {
+  outline: 2px solid #7bd9ea;
+  outline-offset: 1px;
+}
+
+.vertical-slider input[type="range"]::-webkit-slider-thumb {
+  margin-left: -6px;
+}
+
+.vertical-slider input[type="range"]::-moz-range-thumb {
+  margin-left: -6px;
+}
+
+.row-delete {
+  color: var(--danger);
+}
+
+.row-delete:hover {
+  color: #a00000;
+  background: #fbe8e8;
+  border-color: #e6b3b3;
+}
+
+.wysiwyg-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 13px;
+  color: var(--ink-soft);
+  background: #eaf5fa;
+  border: 1px solid #c2dbe7;
+  border-left: 4px solid var(--teal);
+  border-radius: 6px;
+}
+
+.wysiwyg-tip-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 29px;
+  height: 29px;
+  color: var(--teal);
+  background: #ffffff;
+  border: 1px solid #c5dde8;
+  border-radius: 5px;
+  place-items: center;
+}
+
+.wysiwyg-tip-copy {
+  min-width: 0;
+}
+
+.wysiwyg-tip-copy strong {
+  display: block;
+  color: var(--teal-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.wysiwyg-tip-copy p {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.6;
+}

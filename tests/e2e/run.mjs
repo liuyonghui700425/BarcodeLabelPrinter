@@ -297,6 +297,12 @@ try {
   await page.locator("#direct-quantity").fill("2");
   await page.locator("#direct-quantity").press("Tab");
   await closeToasts(page);
+  assert.equal(await page.locator(".wysiwyg-tip").isVisible(), true);
+  assert.match(await page.locator(".wysiwyg-tip").innerText(), /What you see is what you print/);
+  assert.equal(
+    await page.locator(".row-delete").first().evaluate((element) => getComputedStyle(element).color),
+    "rgb(192, 0, 0)",
+  );
   if (SCREENSHOT_DIR) {
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "app-en.png") });
   }
@@ -405,6 +411,25 @@ try {
   );
   log(`A4 fit zoom (${fitZoom.toFixed(2)}) and actual-size 100% both work`);
 
+  const previewPaper = page.locator("#preview-dialog [data-preview-paper]");
+  assert.equal(await previewPaper.inputValue(), "a4");
+  await previewPaper.selectOption("4x8");
+  await page.waitForFunction(
+    () => document.querySelector("#preview-dialog")?.open && document.querySelector("#preview-dialog [data-preview-paper]")?.value === "4x8",
+  );
+  assert.equal(await page.locator('.paper-option[data-paper="4x8"]').getAttribute("aria-checked"), "true");
+  assert.match(await page.locator("#preview-dialog [data-summary]").textContent(), /4×8 labels/);
+  assert.equal(await page.locator("#preview-dialog [data-a4-zoom]").count(), 0);
+  assert.equal(await page.locator('#preview-dialog [data-control="width"]').getAttribute("max"), "94");
+  await page.locator("#preview-dialog [data-preview-paper]").selectOption("a4");
+  await page.waitForFunction(
+    () => document.querySelector("#preview-dialog")?.open && document.querySelector("#preview-dialog [data-preview-paper]")?.value === "a4" && Boolean(document.querySelector("#preview-dialog [data-a4-zoom]")),
+  );
+  assert.equal(await page.locator('.paper-option[data-paper="a4"]').getAttribute("aria-checked"), "true");
+  assert.match(await page.locator("#preview-dialog [data-summary]").textContent(), /A4 portrait · 18 labels · 2 pages/);
+  assert.ok((await page.locator("#preview-dialog [data-a4-zoom]").count()) === 1);
+  log("paper can be switched from the preview header and the preview reopens on the new stock");
+
   await setRange(page, '#preview-dialog [data-control="offsetX"]', 5);
   assert.equal(await page.locator('#preview-dialog [data-value="offsetX"]').textContent(), "5 mm");
   assert.match(
@@ -435,6 +460,10 @@ try {
   await setRange(page, '#preview-dialog [data-control="height"]', 30);
   assert.equal(await page.locator('#preview-dialog [data-value="height"]').textContent(), "30 mm");
   assert.match(
+    await page.locator('#preview-dialog [data-control="height"]').evaluate((element) => element.style.getPropertyValue("--range-fill")),
+    /^\d+(\.\d+)?%$/,
+  );
+  assert.match(
     await page.locator("#preview-dialog .barcode-bars").first().getAttribute("style"),
     /height:30mm/,
   );
@@ -454,8 +483,16 @@ try {
 
   const offsetYOutputBefore = await page.locator('#preview-dialog [data-value="offsetY"]').textContent();
   assert.equal(offsetYOutputBefore, "0 mm");
+  assert.equal(
+    await page.locator('#preview-dialog [data-control="offsetY"]').evaluate((element) => element.style.getPropertyValue("--range-fill")),
+    "50.0%",
+  );
   await setRange(page, '#preview-dialog [data-control="offsetY"]', 60);
   assert.equal(await page.locator('#preview-dialog [data-value="offsetY"]').textContent(), "60 mm");
+  assert.equal(
+    await page.locator('#preview-dialog [data-control="offsetY"]').evaluate((element) => element.style.getPropertyValue("--range-fill")),
+    "60.1%",
+  );
   assert.equal(
     await page.locator("#preview-dialog .barcode-print-page").first().evaluate((el) => el.style.getPropertyValue("--offset-y")),
     "60mm",
@@ -555,6 +592,8 @@ try {
   assert.equal((await page.locator("h1").first().textContent()).trim(), "条码标签打印");
   assert.equal(await page.locator("#add-direct").innerText(), "添加到列表");
   assert.equal(await page.locator("#open-preview").innerText(), "预览并打印");
+  assert.match(await page.locator(".wysiwyg-tip").innerText(), /所见即所得/);
+  assert.match(await page.locator(".wysiwyg-tip").innerText(), /左右位置、上下位置、宽度、高度和文字大小/);
   assert.match(await page.locator("#list-count").textContent(), /15 条记录 · 18 个标签/);
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
   assert.equal(await page.evaluate(() => localStorage.getItem("blp.lang")), "zh");

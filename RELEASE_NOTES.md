@@ -23,6 +23,8 @@ Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, an
 - Always-visible 中文 / English / Deutsch buttons, local draft autosave, no telemetry or uploads.
 - Print preview sliders share one consistent 4 px track thickness; the app window fits above the taskbar so the caption-size slider and Print button stay visible.
 - Easier-to-use preview controls: wider 8 px tracks, a larger thumb, teal value-fill, finer 5 mm ruler ticks, readable end labels and a header hint explaining that dragging the sliders adjusts the barcode.
+- Preview header paper selector (4×6, 4×8, A4 portrait/landscape) reopens the preview on the new stock immediately; vertical thumbs are centred on their rails and the teal fill follows each drag.
+- Red row delete icons and a clear WYSIWYG guide under Print setup: after Preview & print, adjust left/right and up/down position, width, height and text size; the preview is what prints.
 - Portable Windows launcher with a dedicated browser profile, localhost-only static server and automatic exit when the last window closes.
 
 ## Quick start / 快速开始

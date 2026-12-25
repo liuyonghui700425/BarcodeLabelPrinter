@@ -654,6 +654,10 @@ function previewTemplate(layout, editor) {
     `<output data-value="${key}">${escapeHtml(valueText(key))}</output></span>` +
     `<input data-control="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${editor[key]}">` +
     `</label>`;
+  const paperOptions = PAPER_ORDER.map(
+    (id) =>
+      `<option value="${id}"${id === paper.id ? " selected" : ""}>${escapeHtml(t(`paper.${id}.name`))}</option>`,
+  ).join("");
 
   return (
     `<div class="preview-shell">` +
@@ -665,6 +669,8 @@ function previewTemplate(layout, editor) {
     `</div></div></div>` +
     `<div class="preview-header-tools">` +
     `<span class="preview-warning" data-warning hidden>${renderIcon("warning", 15)}<span>${escapeHtml(t("preview.overflow"))}</span></span>` +
+    `<label class="paper-switch-field"><span>${escapeHtml(t("settings.paper"))}</span>` +
+    `<select data-preview-paper aria-label="${escapeHtml(t("preview.paperAria"))}">${paperOptions}</select></label>` +
     `${
       isA4
         ? `<label class="zoom-field"><span>${escapeHtml(t("preview.zoom"))}</span>` +
@@ -840,6 +846,13 @@ function openPreviewDialog() {
   dialog.addEventListener("close", onClosed, { once: true });
 
   $("[data-close]", dialog).addEventListener("click", () => dialog.close());
+  $("[data-preview-paper]", dialog).addEventListener("change", (event) => {
+    const nextPaper = event.target.value;
+    if (!PAPER_ORDER.includes(nextPaper) || nextPaper === paper.id) return;
+    selectPaper(nextPaper);
+    dialog.addEventListener("close", () => openPreviewDialog(), { once: true });
+    dialog.close();
+  });
 
   for (const control of controls) {
     control.addEventListener("input", () => {

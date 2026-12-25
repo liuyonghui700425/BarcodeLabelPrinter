@@ -243,7 +243,6 @@ class AppRequestHandler(SimpleHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(payload)))
-        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(payload)
@@ -307,12 +306,14 @@ class AppRequestHandler(SimpleHTTPRequestHandler):
             self.server.presence.touch(client_id)
         self.send_response(204)
         self.send_header("Content-Length", "0")
-        self.send_header("Cache-Control", "no-store")
         self.end_headers()
 
     def end_headers(self) -> None:
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
+        # Source mode edits index/CSS/JS in place; never let the embedded browser
+        # reuse a previous module or stylesheet after the window is reopened.
+        self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
 
