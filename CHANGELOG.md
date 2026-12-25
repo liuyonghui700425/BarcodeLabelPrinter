@@ -38,6 +38,11 @@ in the author's hardware management system.
 
 ### Improved over the embedded module
 
+- Interface recoloured in the author's WarehouseFinder warehouse-utility style:
+  deep navy `#153950` chrome, pale blue-grey `#f2f6f9` workspace, white
+  `#d6e2eb` bordered panels, teal `#087e9e` primary actions, underlined tabs,
+  compact 4–8 px corners and a matching navy/cyan application icon and favicon.
+  The former green/lime gradient theme has been removed.
 - Excel parsing moved from a Python server endpoint into the browser; legacy
   `.xls` is also accepted and formatted numbers are no longer flattened.
 - Rebuilt interface with accessible labels, keyboard tabs, visible validation

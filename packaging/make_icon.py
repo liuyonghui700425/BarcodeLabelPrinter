@@ -15,9 +15,9 @@ def draw_icon(size: int = 1024) -> Image.Image:
     def box(coords):
         return tuple(int(round(value * scale)) for value in coords)
 
-    draw.rounded_rectangle(box((8, 8, 248, 248)), radius=int(54 * scale), fill="#12252f")
+    draw.rounded_rectangle(box((8, 8, 248, 248)), radius=int(34 * scale), fill="#153950")
     # Soft highlight in the top-left, matching the header's green-black gradient.
-    draw.rounded_rectangle(box((22, 22, 234, 234)), radius=int(42 * scale), outline="#24454e", width=max(1, int(3 * scale)))
+    draw.rounded_rectangle(box((22, 22, 234, 234)), radius=int(25 * scale), outline="#2d5973", width=max(1, int(3 * scale)))
 
     bars = [
         (52, 14),
@@ -31,7 +31,7 @@ def draw_icon(size: int = 1024) -> Image.Image:
         draw.rounded_rectangle(
             box((x, 54, x + width, 202)),
             radius=int(3 * scale),
-            fill="#b8f25c",
+            fill="#5ad7e2",
         )
     return image
 

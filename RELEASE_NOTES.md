@@ -17,6 +17,7 @@ Extract the **whole** ZIP, keep `_internal` beside `BarcodeLabelPrinter.exe`, an
 - Local Excel import for `.xlsx`, `.xlsm`, `.xls`; worksheet/column preview, 10,000-row and 25 MB limits, leading zeros preserved.
 - Standard Code 128B encoding, independently decoded with zxing-cpp.
 - 4×6 and 4×8 inch label rolls plus A4 portrait/landscape.
+- Interface remade in the WarehouseFinder warehouse-utility style: navy header, pale blue-grey workspace, white bordered panels, teal primary actions and underlined tabs; matching navy/cyan icon.
 - Live adjustable preview: horizontal/vertical offset, width, height and caption size sliders; millimetre rulers; A4 fit/100% zoom; overflow warning; reset.
 - Self-contained print document with exact `@page` sizes; printed output excludes application chrome and preview rulers.
 - Always-visible 中文 / English / Deutsch buttons, local draft autosave, no telemetry or uploads.
